@@ -1286,8 +1286,8 @@ function LiveEditForm({ gig, onSave, onCancel }) {
         <textarea value={description} onChange={e => setDescription(e.target.value)} placeholder="Optional description..." style={{ ...FORM_INPUT_STYLE, fontSize: "12px", height: "60px", padding: "6px 8px", resize: "vertical" }} />
       </div>
       <div style={{ display: "flex", gap: "6px" }}>
-        <Btn label="💾 Save" onClick={() => onSave(gig.id, { artist, venue, city, date, time, description })} accent />
-        <Btn label="Cancel" onClick={onCancel} />
+        <button onClick={() => onSave(gig.id, { artist, venue, city, date, time, description })} style={{ background: "linear-gradient(135deg,#FFC850,#FF6B35)", border: "none", borderRadius: "2px", color: "#1a0e00", fontFamily: "'Courier Prime',monospace", fontWeight: "700", fontSize: "10px", letterSpacing: "0.08em", textTransform: "uppercase", padding: "6px 12px", cursor: "pointer" }}>💾 Save</button>
+        <button onClick={onCancel} style={{ background: "transparent", border: "1px solid #333", borderRadius: "2px", color: "#777", fontFamily: "'Courier Prime',monospace", fontSize: "10px", letterSpacing: "0.08em", textTransform: "uppercase", padding: "6px 12px", cursor: "pointer" }}>Cancel</button>
       </div>
     </div>
   );
