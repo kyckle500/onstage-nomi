@@ -196,7 +196,7 @@ function GigCard({ gig, compact = false, onInterested }) {
           <span style={{ fontFamily: "'Courier Prime',monospace", fontSize: "11px", color: "#FF6B35", letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: "700" }}>⚠ Cancelled</span>
         </div>
       )}
-      {!compact && <div style={{ fontFamily: "'Lora',serif", fontSize: "13px", color: "#bbb", lineHeight: 1.6 }}>{gig.description || "NO DESC"}</div>}
+      {gig.description && <div style={{ fontFamily: "'Lora',serif", fontSize: "13px", color: "#bbb", lineHeight: 1.6, marginTop: "6px" }}>{gig.description}</div>}
       <div style={{ marginTop: "2px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span style={{ fontFamily: "'Courier Prime',monospace", fontSize: "10px", color: "#555" }}>
