@@ -198,6 +198,9 @@ function GigCard({ gig, compact = false, onInterested }) {
       )}
       {gig.description && !compact && <div style={{ fontFamily: "'Lora',serif", fontSize: "13px", color: "#bbb", lineHeight: 1.6 }}>{gig.description}</div>}
       <div style={{ marginTop: "2px" }}>
+        {gig.description && (
+          <div style={{ fontFamily: "'Lora',serif", fontSize: "12px", color: "#666", fontStyle: "italic", marginBottom: "6px", lineHeight: 1.5 }}>{gig.description}</div>
+        )}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span style={{ fontFamily: "'Courier Prime',monospace", fontSize: "10px", color: "#555" }}>
             Booked by: <span style={{ color: "#888" }}>{POSTER_ICONS[gig.posterType] || "🎵"} {gig.posterType || "Musician / Band"}</span>
@@ -1246,7 +1249,55 @@ function EditableShowRow({ gig, onApprove, onReject, onEdit }) {
   );
 }
 
+
+function LiveEditForm({ gig, onSave, onCancel }) {
+  const [artist, setArtist] = useState(gig.artist || "");
+  const [venue, setVenue] = useState(gig.venue || "");
+  const [city, setCity] = useState(gig.city || "");
+  const [date, setDate] = useState(gig.date || "");
+  const [time, setTime] = useState(gig.time || "");
+  const [description, setDescription] = useState(gig.description || "");
+
+  const IS = { ...FORM_INPUT_STYLE, fontSize: "12px", height: "30px", padding: "0 8px" };
+
+  return (
+    <div style={{ background: "rgba(255,200,80,0.05)", border: "1px solid rgba(255,200,80,0.2)", borderRadius: "3px", padding: "10px 12px", marginTop: "8px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px", marginBottom: "8px" }}>
+        <div>
+          <div style={{ fontFamily: "'Courier Prime',monospace", fontSize: "9px", color: "#555", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "3px" }}>Artist</div>
+          <input value={artist} onChange={e => setArtist(e.target.value)} style={IS} />
+        </div>
+        <div>
+          <div style={{ fontFamily: "'Courier Prime',monospace", fontSize: "9px", color: "#555", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "3px" }}>Venue</div>
+          <input value={venue} onChange={e => setVenue(e.target.value)} style={IS} />
+        </div>
+        <div>
+          <div style={{ fontFamily: "'Courier Prime',monospace", fontSize: "9px", color: "#555", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "3px" }}>City</div>
+          <input value={city} onChange={e => setCity(e.target.value)} style={IS} />
+        </div>
+        <div>
+          <div style={{ fontFamily: "'Courier Prime',monospace", fontSize: "9px", color: "#555", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "3px" }}>Date</div>
+          <input value={date} onChange={e => setDate(e.target.value)} placeholder="YYYY-MM-DD" style={IS} />
+        </div>
+        <div>
+          <div style={{ fontFamily: "'Courier Prime',monospace", fontSize: "9px", color: "#555", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "3px" }}>Time</div>
+          <input value={time} onChange={e => setTime(e.target.value)} placeholder="HH:MM" style={IS} />
+        </div>
+      </div>
+      <div style={{ marginBottom: "8px" }}>
+        <div style={{ fontFamily: "'Courier Prime',monospace", fontSize: "9px", color: "#555", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "3px" }}>Description</div>
+        <textarea value={description} onChange={e => setDescription(e.target.value)} placeholder="Optional description..." style={{ ...FORM_INPUT_STYLE, fontSize: "12px", height: "60px", padding: "6px 8px", resize: "vertical" }} />
+      </div>
+      <div style={{ display: "flex", gap: "6px" }}>
+        <Btn label="💾 Save" onClick={() => onSave(gig.id, { artist, venue, city, date, time, description })} accent />
+        <Btn label="Cancel" onClick={onCancel} />
+      </div>
+    </div>
+  );
+}
+
 function AdminPanel({ gigs, onApprove, onReject, onDelete, onCancel, onMerge, onBatchApprove, onAdminPost, onTrust, onUntrust, trustedEmails = [], onEdit }) {
+  const [editingLive, setEditingLive] = useState(null);
   const pending = gigs.filter(g => g.status === "pending");
   const flagged = pending.filter(g => g.duplicateFlag);
   const clean = pending.filter(g => !g.duplicateFlag);
