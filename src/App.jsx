@@ -1392,17 +1392,21 @@ function AdminPanel({ gigs, onApprove, onReject, onDelete, onCancel, onMerge, on
         return (
       <Section title="Live on the Board" count={liveShows.length} color="#444">
         {liveShows.sort((a,b) => (a.date||"").localeCompare(b.date||"")).map(g => (
-          <div key={g.id} style={{ ...cardStyle, display: "flex", justifyContent: "space-between", alignItems: "center", opacity: g.status === "cancelled" ? 0.6 : 1 }}>
-            <div>
-              <span style={{ fontFamily: "'Playfair Display',serif", fontSize: "14px", color: "#FFF8EE" }}>{g.artist}</span>
-              <span style={{ fontFamily: "'Courier Prime',monospace", fontSize: "10px", color: "#555", marginLeft: "8px" }}>{g.venue} · {formatDate(g.date)}</span>
-              {g.status === "cancelled" && <span style={{ fontFamily: "'Courier Prime',monospace", fontSize: "10px", color: "#FF6B35", marginLeft: "8px", textTransform: "uppercase" }}>● Cancelled</span>}
+          <div key={g.id} style={{ ...cardStyle, opacity: g.status === "cancelled" ? 0.6 : 1 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div>
+                <span style={{ fontFamily: "'Playfair Display',serif", fontSize: "14px", color: "#FFF8EE" }}>{g.artist}</span>
+                <span style={{ fontFamily: "'Courier Prime',monospace", fontSize: "10px", color: "#555", marginLeft: "8px" }}>{g.venue} · {formatDate(g.date)}</span>
+                {g.status === "cancelled" && <span style={{ fontFamily: "'Courier Prime',monospace", fontSize: "10px", color: "#FF6B35", marginLeft: "8px", textTransform: "uppercase" }}>● Cancelled</span>}
+              </div>
+              <div style={{ display: "flex", gap: "6px" }}>
+                <button onClick={() => setEditingLive(editingLive === g.id ? null : g.id)} style={{ background: "transparent", border: "1px solid rgba(255,200,80,0.3)", borderRadius: "2px", color: "#FFC850", fontFamily: "'Courier Prime',monospace", fontSize: "10px", cursor: "pointer", padding: "3px 8px" }}>✏️</button>
+                {g.status === "approved" && <button onClick={() => onCancel(g.id)} style={{ background: "transparent", border: "1px solid rgba(255,107,53,0.3)", borderRadius: "2px", color: "#FF6B35", fontFamily: "'Courier Prime',monospace", fontSize: "10px", cursor: "pointer", padding: "3px 8px", textTransform: "uppercase" }}>cancel</button>}
+                {g.status === "cancelled" && <button onClick={() => onApprove(g.id)} style={{ background: "transparent", border: "1px solid rgba(255,200,80,0.3)", borderRadius: "2px", color: "#FFC850", fontFamily: "'Courier Prime',monospace", fontSize: "10px", cursor: "pointer", padding: "3px 8px", textTransform: "uppercase" }}>restore</button>}
+                <button onClick={() => onDelete(g.id)} style={{ background: "transparent", border: "1px solid rgba(255,200,80,0.3)", borderRadius: "2px", color: "#FFC850", fontFamily: "'Courier Prime',monospace", fontSize: "10px", cursor: "pointer", padding: "3px 8px", textTransform: "uppercase" }}>remove</button>
+              </div>
             </div>
-            <div style={{ display: "flex", gap: "6px" }}>
-              {g.status === "approved" && <button onClick={() => onCancel(g.id)} style={{ background: "transparent", border: "1px solid rgba(255,107,53,0.3)", borderRadius: "2px", color: "#FF6B35", fontFamily: "'Courier Prime',monospace", fontSize: "10px", cursor: "pointer", padding: "3px 8px", textTransform: "uppercase" }}>cancel</button>}
-              {g.status === "cancelled" && <button onClick={() => onApprove(g.id)} style={{ background: "transparent", border: "1px solid rgba(255,200,80,0.3)", borderRadius: "2px", color: "#FFC850", fontFamily: "'Courier Prime',monospace", fontSize: "10px", cursor: "pointer", padding: "3px 8px", textTransform: "uppercase" }}>restore</button>}
-              <button onClick={() => onDelete(g.id)} style={{ background: "transparent", border: "1px solid rgba(255,200,80,0.3)", borderRadius: "2px", color: "#FFC850", fontFamily: "'Courier Prime',monospace", fontSize: "10px", cursor: "pointer", padding: "3px 8px", textTransform: "uppercase" }}>remove</button>
-            </div>
+            {editingLive === g.id && <LiveEditForm gig={g} onSave={(id, updates) => { onEdit(id, updates); setEditingLive(null); }} onCancel={() => setEditingLive(null)} />}
           </div>
         ))}
       </Section>
