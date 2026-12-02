@@ -1253,40 +1253,52 @@ function LiveEditForm({ gig, onSave, onCancel }) {
   const [city, setCity] = useState(gig.city || "");
   const [date, setDate] = useState(gig.date || "");
   const [time, setTime] = useState(gig.time || "");
+  const [endTime, setEndTime] = useState(gig.endTime || gig.endtime || "");
   const [description, setDescription] = useState(gig.description || "");
 
   const IS = { ...FORM_INPUT_STYLE, fontSize: "12px", height: "30px", padding: "0 8px" };
+  const LBL = { fontFamily: "'Courier Prime',monospace", fontSize: "9px", color: "#555", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "3px" };
 
   return (
     <div style={{ background: "rgba(255,200,80,0.05)", border: "1px solid rgba(255,200,80,0.2)", borderRadius: "3px", padding: "10px 12px", marginTop: "8px" }}>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px", marginBottom: "8px" }}>
         <div>
-          <div style={{ fontFamily: "'Courier Prime',monospace", fontSize: "9px", color: "#555", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "3px" }}>Artist</div>
+          <div style={LBL}>Artist</div>
           <input value={artist} onChange={e => setArtist(e.target.value)} style={IS} />
         </div>
         <div>
-          <div style={{ fontFamily: "'Courier Prime',monospace", fontSize: "9px", color: "#555", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "3px" }}>Venue</div>
+          <div style={LBL}>Venue</div>
           <input value={venue} onChange={e => setVenue(e.target.value)} style={IS} />
         </div>
         <div>
-          <div style={{ fontFamily: "'Courier Prime',monospace", fontSize: "9px", color: "#555", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "3px" }}>City</div>
+          <div style={LBL}>City</div>
           <input value={city} onChange={e => setCity(e.target.value)} style={IS} />
         </div>
         <div>
-          <div style={{ fontFamily: "'Courier Prime',monospace", fontSize: "9px", color: "#555", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "3px" }}>Date</div>
-          <input value={date} onChange={e => setDate(e.target.value)} placeholder="YYYY-MM-DD" style={IS} />
+          <div style={LBL}>Date (YYYY-MM-DD)</div>
+          <input value={date} onChange={e => setDate(e.target.value)} placeholder="2026-12-31" style={IS} />
         </div>
         <div>
-          <div style={{ fontFamily: "'Courier Prime',monospace", fontSize: "9px", color: "#555", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "3px" }}>Time</div>
-          <input value={time} onChange={e => setTime(e.target.value)} placeholder="HH:MM" style={IS} />
+          <div style={LBL}>Start Time</div>
+          <select value={time} onChange={e => setTime(e.target.value)} style={{ ...IS, cursor: "pointer" }}>
+            <option value="">Select...</option>
+            {START_OPTIONS.map(o => <option key={o.val} value={o.val} style={{ background: "#1a1208" }}>{o.label}</option>)}
+          </select>
+        </div>
+        <div>
+          <div style={LBL}>End Time</div>
+          <select value={endTime} onChange={e => setEndTime(e.target.value)} style={{ ...IS, cursor: "pointer" }}>
+            <option value="">Select...</option>
+            {getEndOptions(time).map(o => <option key={o.val} value={o.val} style={{ background: "#1a1208" }}>{o.label}</option>)}
+          </select>
         </div>
       </div>
       <div style={{ marginBottom: "8px" }}>
-        <div style={{ fontFamily: "'Courier Prime',monospace", fontSize: "9px", color: "#555", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "3px" }}>Description</div>
+        <div style={LBL}>Description</div>
         <textarea value={description} onChange={e => setDescription(e.target.value)} placeholder="Optional description..." style={{ ...FORM_INPUT_STYLE, fontSize: "12px", height: "60px", padding: "6px 8px", resize: "vertical" }} />
       </div>
       <div style={{ display: "flex", gap: "6px" }}>
-        <button onClick={() => onSave(gig.id, { artist, venue, city, date, time, description })} style={{ background: "linear-gradient(135deg,#FFC850,#FF6B35)", border: "none", borderRadius: "2px", color: "#1a0e00", fontFamily: "'Courier Prime',monospace", fontWeight: "700", fontSize: "10px", letterSpacing: "0.08em", textTransform: "uppercase", padding: "6px 12px", cursor: "pointer" }}>💾 Save</button>
+        <button onClick={() => onSave(gig.id, { artist, venue, city, date, time, endTime, description })} style={{ background: "linear-gradient(135deg,#FFC850,#FF6B35)", border: "none", borderRadius: "2px", color: "#1a0e00", fontFamily: "'Courier Prime',monospace", fontWeight: "700", fontSize: "10px", letterSpacing: "0.08em", textTransform: "uppercase", padding: "6px 12px", cursor: "pointer" }}>💾 Save</button>
         <button onClick={onCancel} style={{ background: "transparent", border: "1px solid #333", borderRadius: "2px", color: "#777", fontFamily: "'Courier Prime',monospace", fontSize: "10px", letterSpacing: "0.08em", textTransform: "uppercase", padding: "6px 12px", cursor: "pointer" }}>Cancel</button>
       </div>
     </div>
