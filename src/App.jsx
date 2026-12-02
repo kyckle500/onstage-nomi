@@ -198,9 +198,6 @@ function GigCard({ gig, compact = false, onInterested }) {
       )}
       {gig.description && !compact && <div style={{ fontFamily: "'Lora',serif", fontSize: "13px", color: "#bbb", lineHeight: 1.6 }}>{gig.description}</div>}
       <div style={{ marginTop: "2px" }}>
-        {gig.description && (
-          <div style={{ fontFamily: "'Lora',serif", fontSize: "12px", color: "#666", fontStyle: "italic", marginBottom: "6px", lineHeight: 1.5 }}>{gig.description}</div>
-        )}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span style={{ fontFamily: "'Courier Prime',monospace", fontSize: "10px", color: "#555" }}>
             Booked by: <span style={{ color: "#888" }}>{POSTER_ICONS[gig.posterType] || "🎵"} {gig.posterType || "Musician / Band"}</span>
