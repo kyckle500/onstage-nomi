@@ -2220,6 +2220,13 @@ export default function App() {
 
         {/* Header */}
         <div style={{ textAlign: "center", padding: "48px 0 32px", position: "relative" }}>
+          {new Date().getMonth() === 11 && (
+            <div style={{ fontFamily: "'Lora',serif", fontSize: "15px", color: "#FFC850", fontStyle: "italic", marginBottom: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+              <span style={{ fontSize: "22px" }}>🎅🏻</span>
+              <span>Merry Christmas from On Stage NoMi!</span>
+              <span style={{ fontSize: "22px" }}>🎄</span>
+            </div>
+          )}
           <a href="https://support.apple.com/guide/iphone/bookmark-favorite-webpages-iph42ab2f3a7/ios#iph4f9a47bbc" target="_blank" rel="noopener noreferrer" style={{
             position: "absolute", top: 0, left: 0,
             fontFamily: "'Courier Prime',monospace", fontSize: "10px", letterSpacing: "0.08em",
